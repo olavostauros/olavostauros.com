@@ -7,24 +7,14 @@ the context.
 
 ## 1. What this is
 
-Olavo Stauros's personal site. Its first job is one page,
-**`olavostauros.com/jotha-prime-pitch`**, a pitch page that Olavo sends to
-Caúca (Jotha Prime) in an Instagram DM. The page shows the 2-minute proof
-video, the proof (Plantão and Usher) and one pilot idea built for Jotha, and
-asks for one small next step: a 20-minute coffee.
+Olavo de Vilhena Lima's personal portfolio. Lead with his current role at
+Jotha Prime, papiro's finalist recognition at Hack Brasil and direct access
+to papiro and Usher. Show his open source work separately.
 
-The campaign behind it lives in `~/Work/operation-get-a-job/`. Read these
-there before changing any copy:
-
-- `AGENTS.md`: the mission, the portfolio rules, the positioning.
-- `targets/jotha-prime/dossier.md` and `strategy.md`: who Caúca and Jotha
-  Prime are, the angle, the offer ladder.
-- `video/jotha-prime/script.md`: the video as it is now, and the checked
-  numbers, with sources and dates.
-
-That directory is the source of truth for facts. This one is the source of
-truth for the site. Don't edit files in `operation-get-a-job/` from here; if
-something there is wrong, tell Olavo.
+Use the approved 2026-12-19 audit, Olavo's professional profile and the
+verified public sources in `docs/SPECIFICATION.md` for copy. Keep campaign
+materials out of this repository. Don't edit files in
+`operation-get-a-job/` from here.
 
 ## 2. Stack
 
@@ -39,14 +29,16 @@ something there is wrong, tell Olavo.
   components use utility classes and never hard-code a hex value. Use
   Tailwind in both `.astro` and React components.
 
-Commands (once the project is scaffolded):
+Commands:
 
 ```
-npm install
+npm ci
 npm run dev       # http://localhost:4321
 npm run build     # static output in dist/
 npm run preview
 npm run check     # astro check (types)
+npm test          # after building
+npm run test:browser
 ```
 
 ## 3. Layout
@@ -56,12 +48,12 @@ AGENTS.md                this file
 docs/MISSION.md          why the site exists, who reads it, what success is
 docs/SPECIFICATION.md    pages, sections, components, requirements, open questions
 src/
-  pages/                 one route per file (jotha-prime-pitch.astro, ...)
+  pages/                 index.astro and 404.astro
   components/            .astro components; React islands in components/islands/
   data/facts.ts          every number shown on the site, with source and date
   layouts/               the base layout (head, meta, fonts)
   styles/global.css      Tailwind import, @theme tokens, base styles
-public/                  static files (video poster, favicon, og image)
+public/                  static files (illustrations, favicon, sharing image)
 ```
 
 ## 4. Rules
@@ -73,10 +65,9 @@ public/                  static files (video poster, favicon, og image)
 - **Call him Caúca.** Not "CTIO" or "COO" (his titles differ between
   Instagram and LinkedIn).
 - **Every number comes from `src/data/facts.ts`**, and every entry there has
-  a source and the date it was checked. Copy them from
-  `operation-get-a-job/video/jotha-prime/script.md`, which iris checks. Never type a
-  number into a component. Never show a number nobody checked within the
-  week before sending.
+  a source and the date it was checked. Verify the source before changing
+  a date. Never type a number into a component. Never show a number nobody
+  checked within the week before sending.
 - **Plantão:** say "extraídas e validadas", never "publicadas". Say "cerca
   de 30 horas", never "menos de 30" or "32". **No Plantão link at all**
   (2026-10-12): the public repo still names the private codename and is
@@ -95,9 +86,8 @@ public/                  static files (video poster, favicon, og image)
 - **The private codename never appears in this repo** (2026-10-12): no file,
   comment, commit message, alt text or build output, and that includes
   tests and check scripts.
-- **The pitch page is `noindex, nofollow`** and isn't linked from anywhere
-  else on the site. It's addressed to a named person, so search engines
-  shouldn't index it.
+- **The pitch page is retired.** Both forms of `/jotha-prime-pitch` must
+  return a 404 with `noindex, nofollow`. Keep it out of links and redirects.
 - **No tracking or third-party scripts** (analytics, pixels, chat widgets)
   unless Olavo asks for them. The one exception is the YouTube embed, and it
   loads only after the visitor taps play.
@@ -105,8 +95,8 @@ public/                  static files (video poster, favicon, og image)
   `olavostauros/olavostauros.com`. Anything committed is public, so
   nothing from `operation-get-a-job/` (dossiers, strategy, prices) goes in
   the repo.
-- **Mobile first.** Caúca opens the link from Instagram, which means the
-  in-app browser on a phone. Test at 375 px width first.
+- **Mobile first.** Test at 375 px width first, including access from
+  Instagram's in-app browser when available.
 - **Never deploy, push, or change DNS** without Olavo's go-ahead. Build and
   preview locally, then ask.
 - When a decision is made, record it in `docs/SPECIFICATION.md` (section

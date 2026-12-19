@@ -1,80 +1,86 @@
-// Every number shown on the site. Copy values from
-// ~/Work/operation-get-a-job/video/jotha-prime/script.md, which is checked
-// against the repos and the live API. Update `checked` whenever a value is
-// re-checked. Sources name only public things (Usher, the API, GitHub
-// search), because this repo is public.
+import { links, site } from "./site.ts";
 
 export type Fact = {
-  value: string; // as shown, e.g. "44"
-  label: string; // what it counts, e.g. "cidades"
-  source: string; // where it was checked
-  checked: string; // ISO date of the last check
+  value: string;
+  label: string;
+  source: string;
+  checked: string;
 };
 
+// Use public evidence only. Change a date only after rechecking the source.
 export const facts = {
-  usherEvents: {
-    // "+12 mil" rather than the exact count, so it stays true as the
-    // catalog moves; split so it fits the stat column at 375 px.
-    value: "+12",
-    label: "mil eventos futuros no catálogo",
-    source: "api.eventolivre.com/v1/cities, sum of events_upcoming (12,827)",
-    checked: "2026-10-12",
+  jobStart: {
+    value: "outubro de 2026",
+    label: "Início na Jotha Prime",
+    source: site.linkedin,
+    checked: "2026-12-19",
+  },
+  senior: {
+    value: "Senior G5",
+    label: "Sistema integrado",
+    source: site.linkedin,
+    checked: "2026-12-19",
+  },
+  hackBrasil: {
+    value: "2026",
+    label: "Finalista do Hack Brasil",
+    source: links.hackBrasil,
+    checked: "2026-12-19",
+  },
+  papiroQuestions: {
+    value: "300 mil",
+    label: "questões oficiais de concursos",
+    source: `${links.papiro} — 309,095 questions, rounded down`,
+    checked: "2026-12-19",
   },
   usherCities: {
     value: "32",
     label: "cidades",
-    source: "api.eventolivre.com/v1/cities",
-    checked: "2026-10-12",
-  },
-  // A 6th adapter is in the Usher repo but not deployed; say 6 only once
-  // /healthz shows a SHA that includes it.
-  usherPlatforms: {
-    value: "5",
-    label: "plataformas de ingresso",
-    source: "Usher production SHA 046d062 at api.eventolivre.com/healthz",
-    checked: "2026-10-12",
+    source: "https://api.eventolivre.com/v1/cities — distinct city slugs",
+    checked: "2026-12-19",
   },
   kklMergedPrs: {
-    value: "44",
-    label: "PRs meus aceitos pelos mantenedores",
-    source: "gh search prs --owner KnickKnackLabs --author olavostauros --merged (2026-06-01..08-17)",
-    checked: "2026-10-12",
+    value: "55",
+    label: "PRs meus incorporados",
+    source: links.contributions,
+    checked: "2026-12-19",
   },
   kklRepos: {
-    value: "8",
-    label: "repositórios da Knick Knack Labs",
-    source: "same search, unique repositories of the merged PRs",
-    checked: "2026-10-12",
+    value: "9",
+    label: "repositórios",
+    source: `${links.contributions} — distinct repositories over all pages`,
+    checked: "2026-12-19",
   },
-  knackOpenPrs: {
+  agentOpenPrs: {
     value: "17",
-    label: "PRs abertos pelos meus agentes, em 9 repositórios",
-    source: "gh search prs --owner KnickKnackLabs --author knack-oikos (17 in 9 repos, all open, none merged)",
-    checked: "2026-10-12",
+    label: "PRs abertos pelo meu agente",
+    source: links.agentPRs,
+    checked: "2026-12-19",
   },
 } satisfies Record<string, Fact>;
 
-export type FactKey = keyof typeof facts;
+// All entries above are used on the portfolio. A single footer date must
+// describe the oldest check, even when just one source is refreshed.
+export function lastChecked(records: Fact[] = Object.values(facts)): string {
+  return records.map(({ checked }) => checked).sort()[0];
+}
 
 const MAX_AGE_DAYS = 7;
 
-/** The newest `checked` date among the given facts, for the footer. */
-export function lastChecked(keys: FactKey[]): string {
-  return keys.map((k) => facts[k].checked).sort().at(-1)!;
-}
-
-/**
- * Fails the production build if any of the given facts is older than
- * MAX_AGE_DAYS, so stale numbers can't be deployed by accident. In dev it
- * only warns.
- */
-export function assertFresh(keys: FactKey[], now = new Date()): void {
-  const stale = keys.filter((k) => {
-    const age = (now.getTime() - Date.parse(facts[k].checked)) / 86_400_000;
-    return age > MAX_AGE_DAYS;
+export function assertFresh(records: Record<string, Fact> = facts, now = new Date()): void {
+  const today = Date.parse(now.toISOString().slice(0, 10));
+  const invalid = Object.entries(records).filter(([, fact]) => {
+    const checked = Date.parse(fact.checked);
+    if (!Number.isFinite(checked) || new Date(checked).toISOString().slice(0, 10) !== fact.checked) {
+      return true;
+    }
+    const age = (today - checked) / 86_400_000;
+    return !fact.source.trim() || age < 0 || age > MAX_AGE_DAYS;
   });
-  if (stale.length === 0) return;
-  const msg = `Stale facts (checked more than ${MAX_AGE_DAYS} days ago): ${stale.join(", ")}. Re-check them and update src/data/facts.ts.`;
-  if (import.meta.env.PROD) throw new Error(msg);
-  console.warn(msg);
+  if (!invalid.length) return;
+
+  const keys = invalid.map(([key]) => key).join(", ");
+  const message = `Recheck facts without a source or outside the ${MAX_AGE_DAYS}-day window: ${keys}.`;
+  if (import.meta.env?.DEV) console.warn(message);
+  else throw new Error(message);
 }

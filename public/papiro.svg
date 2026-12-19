@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 166" width="480" height="166" fill="none">
+  <defs>
+    <pattern id="paper" width="7" height="7" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r=".75" fill="#628545" opacity=".24"/>
+    </pattern>
+    <pattern id="shade" width="3" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(36)">
+      <path d="M0 0v4" stroke="#205f43" stroke-width="1.1"/>
+    </pattern>
+    <path id="spark" d="M0-10Q1-1 9 0 1 1 0 10-1 1-9 0-1-1 0-10Z" fill="#185238"/>
+  </defs>
+  <path fill="#e1efc9" d="M0 0h480v166H0z"/>
+  <path fill="url(#paper)" d="M0 0h480v166H0z"/>
+  <path d="M-10 133C34 85 82 114 82 84c0-22-32-12-20 5s54-1 72-9m204 11c33-29 71 7 97-23s-6-45-18-18 24 52 74 30" stroke="#799f61" stroke-dasharray="4 5" stroke-linecap="round"/>
+  <ellipse cx="242" cy="138" rx="106" ry="7" fill="#86af59" opacity=".32"/>
+  <g stroke="#194e35" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+    <g transform="rotate(-6 236 90)">
+      <path fill="#286a45" d="m139 44 184-4 6 92c-28-5-60-1-84 10q-8 8-18 0c-26-12-56-15-87-10Z"/>
+      <path fill="#b2d674" d="M145 44q52-12 89 8 33-19 83-12l6 87q-50-7-88 11-45-20-89-11Z"/>
+      <path fill="#fafceb" d="M147 39c33-7 63-5 87 12 21-17 45-22 80-19l7 90q-47-5-86 16c-21-15-51-20-87-15Z"/>
+      <path fill="#e8f3cc" d="M230 51q-30-21-79-13l2 80c33-6 59-2 82 20Z"/>
+      <path fill="#fffff4" d="M235 137c-28-23-54-27-82-23l-1-82q49-6 82 19 27-23 74-25l9 87c-33 2-58 10-82 24Z"/>
+      <path fill="#e2efc8" stroke="none" d="m224 46 10 6 10-7-1 86-8 4-9-6Z"/>
+      <path d="m234 51 1 84m-84-15q45-6 75 11m22-1q35-17 68-12" stroke-width="1.3"/>
+      <path d="M165 45q12-1 19 4v18q-8-5-19-3Zm23 5q7-4 18 0l1 18q-10-4-19 0Z" fill="#42834e" stroke="none"/>
+      <path d="M166 75q27-2 49 9m-49-1q29-1 49 9m-48-1q28-1 43 7m-43 1q17 0 29 3" stroke="#679365" stroke-width="2.3"/>
+      <path d="M263 58q14-7 33-8m-33 25q16-7 32-8m-31 24q10-5 27-7m-27 24q14-6 34-8" stroke="#679365" stroke-width="2.4"/>
+      <g stroke-width="1.4">
+        <circle cx="253" cy="63" r="4.3"/><circle cx="253" cy="80" r="4.3"/>
+        <circle cx="254" cy="97" r="4.3" fill="#bbef55"/><circle cx="254" cy="114" r="4.3"/>
+      </g>
+      <path d="m251 96 3 3 7-11" stroke-width="2.6"/>
+      <path fill="#b0e046" d="m183 117 1 18 7-4 7 7v-18q-8-3-15-3Z" stroke-width="1.5"/>
+    </g>
+    <g transform="translate(276 105) rotate(-51)">
+      <path fill="#164b35" opacity=".18" stroke="none" d="M-2 2 15-1h79v13H13Z"/>
+      <path fill="#fff3c7" d="m0 0 18-7h85q7 0 7 7t-7 7H18Z"/>
+      <path fill="#c3ea50" d="M17-7h76V7H17l3-4-3-3 3-3Z"/>
+      <path d="M21-3h70M21 3h70" stroke-width="1.2"/>
+      <path fill="#194e35" d="M0 0 7-2v4Z"/>
+      <path fill="#f5a481" d="M98-7h6q6 0 6 7t-6 7h-6Z"/>
+      <path fill="url(#shade)" d="M91-7h7V7h-7z" stroke-width="1.5"/>
+    </g>
+    <path d="M128 53l-11-3m18-7-6-11m17 3-1-10m202 90 12 2m-16 6 7 9" stroke-width="2.2"/>
+  </g>
+  <use href="#spark" x="105" y="101"/><use href="#spark" x="383" y="48"/>
+  <use href="#spark" transform="translate(218 20) scale(.65)"/>
+  <use href="#spark" transform="translate(398 115) scale(.6)"/>
+</svg>

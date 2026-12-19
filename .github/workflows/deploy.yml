@@ -25,9 +25,9 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run check
-      # Fails if a number on a pitch page was checked more than 7 days ago
-      # (src/data/facts.ts).
       - run: npm run build
+      - run: npm test
+      - run: npm run test:browser
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

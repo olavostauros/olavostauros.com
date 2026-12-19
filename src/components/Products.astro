@@ -1,0 +1,68 @@
+---
+import { papiro, usher } from "../data/projects";
+import { links } from "../data/site";
+import Icon from "./Icon.astro";
+---
+
+<section aria-label="Produtos" class="mt-5 grid gap-3 sm:mt-10 sm:gap-6 @2xl:grid-cols-2 lg:mt-12">
+  <article class="product">
+    <img src="/papiro.svg" width="480" height="166" class="art" alt="" />
+    <div class="body">
+      <h2>{papiro.name}</h2>
+      <a class="source" href={links.hackBrasil}>
+        <Icon name="trophy" class="size-4" />
+        <span>{papiro.recognition}<span class="block @4xl:inline"><span class="hidden @4xl:inline"> · </span>{papiro.track}</span></span>
+        <Icon name="arrow" class="size-3.5" />
+      </a>
+      <p>{papiro.description}</p>
+      <a href={papiro.href} class="action">
+        Abrir o papiro <Icon name="arrow" class="size-[1.125rem]" />
+      </a>
+    </div>
+  </article>
+  <article class="product">
+    <img src="/usher.svg" width="480" height="166" class="art" alt="" />
+    <div class="body">
+      <h2>{usher.name}</h2>
+      <a class="source" href={links.eventoLivre}>
+        <Icon name="pin" class="size-4" />
+        <span>Um produto da {usher.company}</span>
+        <Icon name="arrow" class="size-3.5" />
+      </a>
+      <p>{usher.description}</p>
+      <a href={usher.href} class="action">
+        Explorar eventos <Icon name="arrow" class="size-[1.125rem]" />
+      </a>
+    </div>
+  </article>
+</section>
+
+<style>
+  @reference "../styles/global.css";
+
+  .product {
+    @apply relative flex min-w-0 flex-col overflow-hidden rounded-2xl border border-line bg-surface sm:rounded-3xl;
+  }
+  .art {
+    @apply absolute top-3 right-4 h-12 w-16 rounded-lg object-cover sm:static sm:h-auto sm:w-full sm:rounded-none;
+  }
+  .body {
+    @apply flex flex-1 flex-col items-start p-4 sm:p-6 lg:p-7;
+  }
+  h2 {
+    @apply mr-16 text-2xl leading-none font-bold tracking-[-0.045em] sm:mr-0 sm:text-[2rem];
+  }
+  .source {
+    @apply mt-1 mr-16 inline-flex min-h-6 items-center gap-1.5 text-[0.8125rem] leading-tight font-semibold tracking-tight text-accent underline-offset-2 hover:underline sm:mt-2 sm:mr-0 sm:text-sm;
+  }
+  p {
+    @apply mt-2 mb-3 text-[0.9375rem] leading-snug text-pretty text-muted sm:mt-3 sm:mb-6 sm:text-base sm:leading-relaxed;
+  }
+  .action {
+    @apply mt-auto inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-accent px-4 py-2.5 text-[0.9375rem] font-semibold text-accent-ink transition-colors hover:bg-accent-hover sm:min-h-12 sm:px-5 sm:text-base;
+  }
+  @container (width < 20rem) {
+    .art { display: none; }
+    h2, .source { margin-right: 0; }
+  }
+</style>

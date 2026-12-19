@@ -1,0 +1,38 @@
+---
+import { facts } from "../data/facts";
+import { links } from "../data/site";
+import Icon from "./Icon.astro";
+---
+
+<section aria-labelledby="contributions" class="mt-9 border-t border-line pt-7 sm:mt-14 sm:pt-10">
+  <h2 id="contributions" class="text-2xl font-bold tracking-[-0.04em] sm:text-3xl">Código aberto</h2>
+  <div class="mt-5 grid gap-7 @2xl:grid-cols-2 @2xl:gap-12">
+    <div>
+      <h3 class="font-bold tracking-tight sm:text-lg">KnickKnackLabs</h3>
+      <p class="mt-1.5 leading-relaxed text-muted">
+        Os mantenedores incorporaram <a class="text-link" href={links.contributions}>{facts.kklMergedPrs.value} PRs meus</a> em {facts.kklRepos.value} {facts.kklRepos.label}.
+        No chat, criei um comando para voltar ao ponto em que você parou de ler.
+      </p>
+      <a class="external" href={links.undo}>
+        <Icon name="pull" class="size-[1.125rem]" /> Ver a mudança no GitHub <Icon name="arrow" class="size-4" />
+      </a>
+    </div>
+    <div>
+      <h3 class="font-bold tracking-tight sm:text-lg">oikos</h3>
+      <p class="mt-1.5 leading-relaxed text-muted">
+        Organizo as tarefas e permissões dos meus agentes. Um deles, o knack, tem <a class="text-link" href={links.agentPRs}>{facts.agentOpenPrs.value} PRs abertos</a>.
+        Os mantenedores decidem o que incorporar.
+      </p>
+      <a class="external" href={links.oikos}>
+        <Icon name="github" class="size-[1.125rem]" /> Ver o oikos no GitHub <Icon name="arrow" class="size-4" />
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  @reference "../styles/global.css";
+  .external {
+    @apply mt-2 inline-flex min-h-11 items-center gap-1.5 font-semibold text-accent underline-offset-4 hover:underline;
+  }
+</style>

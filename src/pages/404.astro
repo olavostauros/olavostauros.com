@@ -1,11 +1,14 @@
 ---
 import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+import { site } from "../data/site";
 ---
-
-<Base title="Página não encontrada" description="Página não encontrada." noindex>
-  <main class="mx-auto flex min-h-dvh max-w-3xl flex-col justify-center px-4 sm:px-6">
-    <p class="font-mono text-sm text-muted">404</p>
-    <h1 class="mt-2 text-3xl font-semibold tracking-tight">Essa página não existe.</h1>
-    <p class="mt-6"><a class="font-medium text-accent underline underline-offset-4" href="/">Ir para o início</a></p>
+<Base title={`Página não encontrada · ${site.name}`} description="Essa página não existe." noindex>
+  <main class="mx-auto flex min-h-dvh max-w-2xl flex-col items-start justify-center px-6">
+    <p class="text-sm font-semibold text-muted">{site.name}</p>
+    <h1 class="mt-3 text-4xl font-bold tracking-tight text-balance">Essa página não existe.</h1>
+    <a class="text-link mt-6 inline-flex min-h-11 items-center gap-2" href="/">
+      <Icon name="back" /> Ir para o portfólio
+    </a>
   </main>
 </Base>

@@ -1,246 +1,90 @@
 # Specification
 
-Version 0.2, 2026-10-12 (the page now follows the new video). Read `docs/MISSION.md` first: it says why each
-section below exists.
+Updated 2026-12-19. Read the [mission](MISSION.md) for the purpose of the site.
 
-## 1. Scope
+## Routes
 
-**v1 (now):** one page, `/jotha-prime-pitch`, plus the minimum around it
-(a base layout, a bare home page, a 404).
-
-**Later, not now:** a real home page, more pitch pages, a blog. Build v1 so
-a second pitch page is a copy with new content, not a rewrite (see §6).
-
-## 2. Stack
-
-| Piece | Choice | Version (2026-10-09) |
+| URL | Content | Search |
 |---|---|---|
-| Framework | Astro, `output: "static"` | 7.3.x |
-| UI islands | React via `@astrojs/react` | React 19.3, integration 7.0 |
-| Styling | Tailwind CSS via `@tailwindcss/vite` | 4.3.x |
-| Language | TypeScript, strict (`astro/tsconfigs/strict`) | |
-| Package manager | npm | |
-| Node | pinned in `mise.toml` | 26.x |
+| `/` | Professional profile, products, recognition, open source and contact links | Indexable, canonical on the apex domain |
+| Missing addresses | `404.html` in Brazilian Portuguese with a link home | `noindex, nofollow` |
 
-Principles:
+The retired `/jotha-prime-pitch` route, both slash forms and its video poster
+must return 404. Keep the invitation, unlisted video, offer and direct
+messaging links out of the portfolio and its assets.
 
-- **Zero JavaScript by default.** A section is an `.astro` component unless
-  it needs state or browser APIs. Then it's a React component in
-  `src/components/islands/`, hydrated with the laziest directive that works
-  (`client:visible` before `client:load`).
-- **Tailwind tokens, not hex values.** Colors, fonts and spacing live in
-  `@theme` in `src/styles/global.css`.
-- **Fonts self-hosted** (or the system stack). No Google Fonts request from
-  a phone on a slow connection.
+## Home page
 
-## 3. Routes
+1. Show Olavo's portrait, name, location, Jotha Prime role and the work
+   he does. Make LinkedIn, GitHub and email accessible by keyboard.
+2. Lead with **papiro** and its Hack Brasil finalist recognition. Link
+   directly to the product and the official track result. Follow with
+   **Usher**, with separate links to the app and Evento Livre. Never imply
+   that Usher processes a live ticket purchase.
+3. Show Olavo's own merged pull requests for KnickKnackLabs and a concrete
+   example. Keep oikos and the agent's open requests separate. Link to
+   public search results that work for signed-out visitors.
+4. Display the oldest check date across all published facts.
 
-| Route | Content | Indexed |
-|---|---|---|
-| `/` | Name, one line, LinkedIn and GitHub links, and two project cards, Usher and oikos (KnickKnackLabs contributions), with `ProofCard` and facts from `facts.ts`. Placeholder until the real home page. | yes |
-| `/jotha-prime-pitch` | The pitch page (§4) | **no** (`noindex, nofollow`) |
-| `/404` | Short, in Portuguese, link to `/` | no |
+The public content is in Brazilian Portuguese. Keep client data, confidential
+projects and operating details out of the site, public files and commit
+messages. Review all files and the generated output before a release.
 
-The pitch page is not linked from `/` or any other page, and isn't in a
-sitemap. Use `trailingSlash: "never"` or make sure both
-`/jotha-prime-pitch` and `/jotha-prime-pitch/` work on the chosen host.
+## Verification
 
-## 4. The pitch page
+Update `src/data/facts.ts` only after opening the corresponding sources.
+Each entry has a display value, label, public source and ISO check date.
+`assertFresh` rejects missing sources, malformed or future dates and dates
+more than seven calendar days old in UTC. Development emits a warning.
 
-Order matters: Caúca decides in the first screen whether to keep reading.
-All copy is in Brazilian Portuguese. The text below is the intent; the final
-wording is Olavo's.
+| Evidence | Recheck |
+|---|---|
+| Professional role and start month | Verify the current Jotha Prime role in [Olavo's profile](https://www.linkedin.com/in/olavostauros/). Publish only the professional summary. |
+| Award | Confirm the edition, finalist status and track in the [official project entry](https://hackbrasil.com/projetos/papiro). |
+| Questions | Read the unfiltered total in [papiro](https://olavostauros.github.io/papiro/). Confirm the display threshold is strictly below that total. |
+| Usher coverage | Count distinct city slugs in the `data` array from the [public city endpoint](https://api.eventolivre.com/v1/cities). Do not infer a national event total or the number of active sellers. |
+| Personal contributions | Search [merged PRs](https://github.com/search?q=org%3AKnickKnackLabs+author%3Aolavostauros+is%3Apr+is%3Amerged&type=pullrequests) across all pages. Count PRs and distinct repositories for the same author and state. |
+| Agent activity | Count [open requests by the agent](https://github.com/search?q=org%3AKnickKnackLabs+author%3Aknack-oikos+is%3Apr+is%3Aopen&type=pullrequests) separately. |
 
-### 4.1 Hero (first screen on a 375 × 667 phone)
+The portfolio needs no API keys or network calls during rendering. Keep
+the links in `src/data/site.ts` aligned with these sources.
 
-- A line addressed to him: "Caúca, isso aqui é pra Jotha Prime."
-- A headline that echoes his own reel: engineering, not slides
-  ("IA com engenharia, rodando em produção").
-- One sentence on who Olavo is: Vila Velha; builds AI systems that run in
-  production, operated by a team of agents.
-- The video (§4.2) starts on this screen or right below it, with its poster
-  visible without scrolling.
+## Delivery and accessibility
 
-### 4.2 Video
+- Astro, TypeScript in strict mode, Tailwind CSS and npm. Keep React
+  reserved for interactive islands. No scripts or tracking on either route.
+- Self-host the portrait, illustrations and DM Sans. Keep the mobile page
+  below 150 kB transferred, readable in under two seconds on simulated 4G
+  and at or above 95 for mobile Lighthouse performance.
+- Set `lang="pt-BR"`, semantic headings, visible keyboard focus, accessible
+  link names, AA contrast and light and dark themes. Check 375 px first,
+  then 320 px, tablet and desktop. Check enlarged text and no JavaScript.
+- Preserve the [Cloudflare exclusion markers](https://developers.cloudflare.com/waf/tools/scrape-shield/email-address-obfuscation/#prevent-cloudflare-from-obfuscating-email)
+  around the mail link. Verify the deployed HTML after any authorized
+  release, including an actual mobile browser and Instagram's in-app browser.
+- Regenerate the 1200 × 630 sharing image with `npm run render:share` after
+  relevant copy or artwork changes. Keep it distinct from the retired image.
+- Run the [local checks](../README.md#verification). GitHub Pages publishes
+  from the public repository through `.github/workflows/deploy.yml`.
+  Olavo's go-ahead is required before a push, deployment or DNS change.
 
-- The 2-minute proof video, "A engenharia, em 2 minutos"
-  (`operation-get-a-job/video/jotha-prime/script.md`): his reel → oikos and
-  lab → Usher, the product → Usher, the operation → "bora tomar um café".
-  No Plantão. Until it's on YouTube, the page shows a placeholder with the
-  same size and a "em breve" note, and the page can't be sent until the real
-  one is in.
-- Hosted on **YouTube, unlisted** (§10). The page shows a local poster
-  image with a play button; tapping it swaps in the
-  `youtube-nocookie.com` iframe with autoplay. Nothing loads from YouTube
-  before the tap.
-- Portuguese subtitles uploaded to YouTube, so it works muted in the in-app
-  browser.
-- Fallback link "abrir no YouTube" under the player, in case the in-app
-  browser blocks the embed.
-
-### 4.3 Proof: two cards, in the video's order
-
-**oikos** (with lab): how Olavo runs agents with rules.
-- Numbers: 44 of Olavo's own PRs merged in 8 KnickKnackLabs repos; 17 PRs
-  opened by his agents in 9 repos. Keep the two apart: the agents' PRs are
-  "abertos", never "aceitos", and neither agent merges.
-- Detail: each agent has its own GitHub account; written rules for what each
-  may do; lab sets up an agent team's rules, queue, permissions and checks,
-  and `lab doctor` verifies them.
-- Links: Olavo's merged PRs, github.com/olavostauros/oikos,
-  github.com/olavostauros/lab.
-
-**Usher**: a national event catalog in production.
-- Numbers: 5 ticketing platforms, more than 12 thousand upcoming events in
-  32 cities, a public API.
-- Detail: Google Cloud Spot VM that restarts itself, an automatic budget
-  cut, Grafana dashboards, freshness alerts. **No R$ figure.**
-- Links: eventolivre.com/usher (the project page) and eventolivre.com. Not the repo.
-
-Every number comes from `src/data/facts.ts` (§5).
-
-### 4.4 (Removed) The engine and the bridge
-
-Removed on 2026-10-12 (§10): the pitch page doesn't mention Plantão. The
-proof goes straight from Usher to the pilot idea.
-
-### 4.5 The pilot idea for Jotha
-
-A document-intake agent, shown as a 4-step flow:
-
-1. The client sends a photo or PDF on WhatsApp (where JothaX already is).
-2. The agent extracts and classifies it (OCR for scans).
-3. It validates the data against rules; anything doubtful goes to a human
-   review queue.
-4. Validated data is loaded into Senior (ERP, HCM or WMS) through its API,
-   traceable to the source page.
-
-Be honest about the Senior gap in one line: Jotha knows Senior, Olavo builds
-and runs the agent and the pipeline.
-
-Rendered as an `.astro` component with CSS, no island. An optional island
-later could step through the flow, if it earns its JavaScript.
-
-### 4.6 How we could work together
-
-The offer ladder, smallest first:
-
-1. **Café de 20 min** in Serra, with the demo. Free.
-2. **Diagnóstico e protótipo** (1–2 weeks, fixed price): one process, a
-   working agent on real or anonymised data.
-3. **Piloto em produção** (3–6 weeks, fixed price): deployed, monitored,
-   documented, handed over with a runbook.
-4. **Engenheiro dedicado ou parceiro white-label** for JothaX, JothaZap and
-   new products.
-
-**No prices on the page.** They're for the call (`strategy.md`).
-
-### 4.7 Call to action
-
-- One primary action: "Bora tomar um café?", which opens WhatsApp
-  (`https://wa.me/<number>?text=<prefilled>`). The number is in `src/data/site.ts`.
-- Secondary: email (olavodevilhenalima@gmail.com), LinkedIn, GitHub.
-- It appears at the end, and as a compact sticky bar on mobile after the
-  video.
-
-### 4.8 Footer
-
-Name, Vila Velha · ES, the date the numbers were checked ("números
-conferidos em …").
-
-## 5. Content model
-
-All facts live in **`src/data/facts.ts`**, typed:
-
-```ts
-export type Fact = {
-  value: string;      // as shown, e.g. "5.152", "~30 h"
-  label: string;      // "questões extraídas e validadas"
-  source: string;     // where it was checked; public names only
-  checked: string;    // ISO date, e.g. "2026-10-12"
-};
-```
-
-The build fails (a check in `astro.config` or a test) if any fact shown on
-the pitch page was checked more than 7 days before the build. That makes
-stale numbers impossible to deploy by accident.
-
-Pitch-specific content (the greeting, the pilot idea, the target's name)
-lives in **`src/data/pitches/jotha-prime.ts`**, so a new pitch is a new data
-file plus a route.
-
-## 6. Components
-
-| Component | Kind | Purpose |
-|---|---|---|
-| `layouts/Base.astro` | Astro | `<head>`, meta, robots, fonts, global CSS |
-| `Hero.astro` | Astro | §4.1 |
-| `islands/VideoPlayer.tsx` | React | §4.2: poster, tap to load the YouTube embed, placeholder state |
-| `ProofCard.astro` | Astro | §4.3 and §4.4, one per project |
-| `Bridge.astro` | Astro | §4.4 |
-| `PilotFlow.astro` | Astro | §4.5, the 4-step flow |
-| `OfferLadder.astro` | Astro | §4.6 |
-| `islands/ContactCTA.tsx` | React | §4.7: the sticky bar that appears after the video scrolls by |
-| `Footer.astro` | Astro | §4.8 |
-
-## 7. Requirements
-
-- **Mobile first,** tested at 375 px wide and in Instagram's in-app browser
-  (iOS and Android), then desktop.
-- **Fast:** first screen readable in under 2 s on 4G; Lighthouse
-  performance ≥ 95 on mobile; the page without the video is under 150 KB.
-- **Accessible:** semantic headings, alt text, visible focus, contrast AA,
-  the video has subtitles.
-- **Light and dark** following the system setting.
-- **Open Graph:** title, description and an image, so the link previews well
-  in the Instagram DM. The preview must not show anything private.
-- **Meta:** `<meta name="robots" content="noindex, nofollow">` on the pitch
-  page; `lang="pt-BR"`.
-- **No tracking** and no third-party requests at runtime, except the YouTube
-  embed, which loads only after a tap (§10).
-
-## 8. Privacy checklist (before every deploy)
-
-- [ ] Review the public files and generated output for private repository
-      names or links, hosts, IPs, tailnet names and dashboard URLs.
-- [ ] No Plantão link (repo or site) until Olavo says so.
-- [ ] Every number is in `facts.ts` and was checked in the last 7 days.
-- [ ] "Extraídas e validadas", never "publicadas". "Cerca de 30 horas".
-- [ ] No R$ figure for Usher. Agent PRs "abertos", never "aceitos".
-- [ ] "Jotha" spelled right everywhere, including the URL and OG tags.
-- [ ] Nothing about Caúca's or Thalita's personal life.
-- [ ] The video passed iris's privacy audit (no terminal hostname, no URL
-      bar, no host or IP in frame).
-
-## 9. Open questions
-
-| # | Question | Notes | Owner |
-|---|---|---|---|
-| Q1 | A short personal opener for Caúca in the video (iris's "v1-jotha" idea) or only on the page | | Olavo, iris |
-
-## 10. Decisions
+## Decisions
 
 | Date | Decision |
 |---|---|
-| 2026-10-09 | Astro + React islands + Tailwind CSS, static output. |
-| 2026-10-09 | Route is `/jotha-prime-pitch` (company spelled Jotha). |
-| 2026-10-09 | Pitch page is `noindex` and unlinked. |
-| 2026-10-09 | No prices on the page; prices are for the call. |
-| 2026-10-09 | Hosting: GitHub Pages, built by a GitHub Actions workflow, from a project repo `olavostauros/olavostauros.com` with custom domain `olavostauros.com`. (No user-site repo `olavostauros.github.io` exists, so `olavostauros.github.io/plantao` and `/charlespersonal` keep their URLs.) |
-| 2026-10-09 | Video: YouTube, unlisted, embedded through `youtube-nocookie.com` behind a click-to-load poster (the iframe loads only after a tap). This is the one allowed third-party request. |
-| 2026-10-09 | Primary CTA: WhatsApp (`wa.me`) with a prefilled message. |
-| 2026-10-09 | Email shown: olavodevilhenalima@gmail.com. WhatsApp: +55 27 98121-8258. |
-| 2026-10-09 | DNS moves off Vercel to **Cloudflare** (DNS only, no proxy), keeping the Resend records (§11). |
-| 2026-10-09 | The repo is public, `docs/` and `AGENTS.md` included. |
-| 2026-10-09 | The home page shows Usher and oikos, the KnickKnackLabs contributions (Olavo's call). Their numbers go through `assertFresh` like the pitch page's. Agent PRs are called "abertos" until merged. |
-| 2026-10-12 | The name of Plantão's private database repo never appears in this repo (files, comments, commit messages, alt text, build output, tests or check scripts). |
-| 2026-10-12 | No Plantão link on the site: the public repo still names the private codename (being scrubbed) and the site shows fictitious examples. A link comes back only when the repo is scrubbed and Olavo says so. |
-| 2026-10-12 | The pitch page follows the new video: hero → video ("A engenharia, em 2 minutos") → oikos (with lab) and Usher → Plantão as "o motor do piloto" + the bridge → pilot → ladder → CTA. |
-| 2026-10-12 | Usher: "corte automático de gasto quando bate o orçamento", no R$ figure (Grafana has no cost panel; R$ 15/day is a target). Plantão: "cerca de 30 horas" (the current report is 30 h 07 min). Facts re-checked 2026-10-12. |
-| 2026-10-12 | Plantão comes off the pitch page entirely: the "O motor do piloto" section (intro, Plantão card, bridge paragraph) is removed, not renamed, since police exams, Cebraspe and the numbers identify it anyway. Its `projects.ts` entry and `plantao*` facts are deleted (no other page used them). The page is now hero → video → oikos and Usher → pilot → ladder → CTA; the pilot and ladder wording is unchanged. |
+| 2026-10-09 | Adopt Astro with static output, React islands, Tailwind and GitHub Pages on the custom domain. Keep the original pitch unlinked and out of search. |
+| 2026-10-12 | Exclude Plantão and links to its site and repositories. Keep open agent PRs distinct from Olavo's merged work. |
 | 2026-12-19 | Review privacy manually before publication. No local configuration or repository secret is required for this review. |
+| 2026-12-19 | Replace the placeholder with a mobile-first portfolio. Use the approved audit, professional profile and verified public sources for the current role, recognition and product copy. |
+| 2026-12-19 | Retire the pitch and poster. Serve the standard 404 at the old address with no redirect or replacement invitation. |
+| 2026-12-19 | Link directly to papiro, Hack Brasil, Usher and the public contribution search. Omit volatile event and seller counts. Report the earliest check in the footer. |
+| 2026-12-19 | Use Olavo's public GitHub portrait locally, with original product illustrations, a dedicated sharing image and a static email link. |
 
-## 11. DNS (set up 2026-10-09)
+## DNS snapshot from 2026-10-09
+
+The settings below are historical. The registry expiration date was
+confirmed on 2026-12-19. The registrar's current auto-renew setting was
+not verified.
 
 - **Registrar:** Namecheap, registered until **2026-12-31**, auto-renew
   **off**. Nameservers: `celine.ns.cloudflare.com`, `rex.ns.cloudflare.com`.

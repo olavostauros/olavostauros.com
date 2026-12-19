@@ -1,34 +1,23 @@
 ---
 import Base from "../layouts/Base.astro";
-import Section from "../components/Section.astro";
-import ProofCard from "../components/ProofCard.astro";
+import Hero from "../components/Hero.astro";
+import Products from "../components/Products.astro";
+import OpenSource from "../components/OpenSource.astro";
+import Footer from "../components/Footer.astro";
 import { site } from "../data/site";
-import { usher, oikos } from "../data/projects";
-import { assertFresh } from "../data/facts";
+import { assertFresh, lastChecked } from "../data/facts";
 
-assertFresh([...usher.stats, ...oikos.stats]);
+assertFresh();
 ---
 
 <Base
-  title={site.name}
-  description="Sistemas de IA que rodam em produção, operados por um time de agentes."
+  title={`${site.name} · ${site.role}`}
+  description="Desenvolvo software e integrações na Jotha Prime. Criei o papiro para estudar para concursos e o Usher, da Evento Livre, para descobrir eventos."
 >
-  <main class="mx-auto max-w-3xl px-4 py-16 sm:px-6">
-    <h1 class="text-4xl font-semibold tracking-tight sm:text-5xl">{site.name}</h1>
-    <p class="mt-4 max-w-[34rem] text-lg leading-relaxed text-muted">
-      Construo sistemas de IA que rodam em produção, operados por um time de agentes. {site.place}.
-    </p>
-    <p class="mt-8 flex flex-wrap gap-x-6 gap-y-2 font-medium">
-      <a class="text-accent underline underline-offset-4" href={site.linkedin}>LinkedIn</a>
-      <a class="text-accent underline underline-offset-4" href={site.github}>GitHub</a>
-      <a class="text-accent underline underline-offset-4" href={`mailto:${site.email}`}>{site.email}</a>
-    </p>
-
-    <Section title="Sistemas que já rodam" kicker="Projetos">
-      <div class="space-y-4">
-        <ProofCard project={usher} index={1} />
-        <ProofCard project={oikos} index={2} />
-      </div>
-    </Section>
+  <main class="@container mx-auto max-w-5xl px-5 pt-5 sm:px-9 sm:pt-8 lg:px-10 lg:pt-10">
+    <Hero />
+    <Products />
+    <OpenSource />
+    <Footer checked={lastChecked()} />
   </main>
 </Base>
