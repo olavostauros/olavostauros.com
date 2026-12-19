@@ -1,14 +1,15 @@
 # olavostauros.com
 
-Olavo de Vilhena Lima's personal portfolio. Astro builds static HTML for
-GitHub Pages. The portfolio and custom error page work without JavaScript.
+Olavo de Vilhena Lima's personal portfolio. Astro builds a static home page
+and a custom 404 for GitHub Pages. Both work without JavaScript.
 
-Read [AGENTS.md](AGENTS.md), the [mission](docs/MISSION.md) and the
-[specification](docs/SPECIFICATION.md) before changing the site.
+See the [mission](.agents/docs/MISSION.md) for the audience, the
+[specification](.agents/docs/SPECIFICATION.md) for site behavior and
+[AGENTS.md](AGENTS.md) for agent guidance and publication permissions.
 
 ## Local development
 
-Use the Node version in `mise.toml` and npm.
+Use npm with the Node version in [mise.toml](mise.toml).
 
 ```sh
 npm ci
@@ -17,23 +18,28 @@ npm run dev
 
 ## Verification
 
-Check the primary sources in `src/data/facts.ts` before updating any value
-or date. A production build rejects unverified dates, missing sources and
-facts more than seven days old. The [source checklist](docs/SPECIFICATION.md#verification)
-explains how to reproduce the counts.
+For documentation changes, `node --test tests/context.test.mjs` checks
+local links, heading references and documented `npm run` commands without
+building the site.
+
+For the full local checks, run the same steps as the
+[Pages workflow](.github/workflows/deploy.yml) after installing dependencies.
 
 ```sh
 npm run check
 npm run build
 npm test
 npm run test:browser
-npm run preview
 ```
 
-The browser checks use an isolated local Astro preview and Chrome. Set
-`CHROMIUM_PATH` to use another Chromium executable. Run `npm run render:share`
-when the portrait, role, award or illustrations change. Review the resulting
-`public/portfolio.png` and rebuild.
-
-Pushing to `main` normally publishes to GitHub Pages. Obtain Olavo's approval
-before pushing, deploying or changing DNS.
+- The build checks for missing sources and stale dates. Use the
+  [source checklist](.agents/docs/SPECIFICATION.md#verification) to confirm
+  the claims themselves.
+- `npm test` checks context links, fact handling and the generated files in
+  `dist/`. Rebuild after site changes.
+- Browser tests start a local preview and use Chrome to check the mobile
+  transfer budget, content, links, layouts, keyboard access, accessibility
+  and error routes. Set `CHROMIUM_PATH` for another Chromium executable.
+- Use `npm run preview` for manual review. Check privacy, visual quality
+  and performance on simulated 4G separately as described in the
+  [delivery notes](.agents/docs/SPECIFICATION.md#delivery-and-accessibility).
