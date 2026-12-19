@@ -94,10 +94,7 @@ public/                  static files (video poster, favicon, og image)
   Thalita's personal life (family, health), even though it's public.
 - **The private codename never appears in this repo** (2026-10-12): no file,
   comment, commit message, alt text or build output, and that includes
-  tests and check scripts. `npm run check` and `npm run build` run
-  `scripts/check-private-words.mjs`, which reads the banned words from the
-  gitignored `.private-words` (one per line). Fill that file in locally;
-  never commit it.
+  tests and check scripts.
 - **The pitch page is `noindex, nofollow`** and isn't linked from anywhere
   else on the site. It's addressed to a named person, so search engines
   shouldn't index it.

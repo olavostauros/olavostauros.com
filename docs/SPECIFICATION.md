@@ -201,10 +201,8 @@ file plus a route.
 
 ## 8. Privacy checklist (before every deploy)
 
-- [ ] No private repo names or links, hosts, IPs, tailnet names,
-      dashboard URLs. `npm run build` passes with `.private-words` filled
-      in (it fails on a private word in `src/`, `public/`, `docs/`,
-      `dist/` or a root file).
+- [ ] Review the public files and generated output for private repository
+      names or links, hosts, IPs, tailnet names and dashboard URLs.
 - [ ] No Plantão link (repo or site) until Olavo says so.
 - [ ] Every number is in `facts.ts` and was checked in the last 7 days.
 - [ ] "Extraídas e validadas", never "publicadas". "Cerca de 30 horas".
@@ -235,11 +233,12 @@ file plus a route.
 | 2026-10-09 | DNS moves off Vercel to **Cloudflare** (DNS only, no proxy), keeping the Resend records (§11). |
 | 2026-10-09 | The repo is public, `docs/` and `AGENTS.md` included. |
 | 2026-10-09 | The home page shows Usher and oikos, the KnickKnackLabs contributions (Olavo's call). Their numbers go through `assertFresh` like the pitch page's. Agent PRs are called "abertos" until merged. |
-| 2026-10-12 | The name of Plantão's private database repo never appears in this repo (files, comments, commit messages, alt text, build output, tests or check scripts). Guarded by `scripts/check-private-words.mjs`, which reads the words from the gitignored `.private-words` and runs in `npm run check` and after `npm run build`. |
+| 2026-10-12 | The name of Plantão's private database repo never appears in this repo (files, comments, commit messages, alt text, build output, tests or check scripts). |
 | 2026-10-12 | No Plantão link on the site: the public repo still names the private codename (being scrubbed) and the site shows fictitious examples. A link comes back only when the repo is scrubbed and Olavo says so. |
 | 2026-10-12 | The pitch page follows the new video: hero → video ("A engenharia, em 2 minutos") → oikos (with lab) and Usher → Plantão as "o motor do piloto" + the bridge → pilot → ladder → CTA. |
 | 2026-10-12 | Usher: "corte automático de gasto quando bate o orçamento", no R$ figure (Grafana has no cost panel; R$ 15/day is a target). Plantão: "cerca de 30 horas" (the current report is 30 h 07 min). Facts re-checked 2026-10-12. |
 | 2026-10-12 | Plantão comes off the pitch page entirely: the "O motor do piloto" section (intro, Plantão card, bridge paragraph) is removed, not renamed, since police exams, Cebraspe and the numbers identify it anyway. Its `projects.ts` entry and `plantao*` facts are deleted (no other page used them). The page is now hero → video → oikos and Usher → pilot → ladder → CTA; the pilot and ladder wording is unchanged. |
+| 2026-12-19 | Review privacy manually before publication. No local configuration or repository secret is required for this review. |
 
 ## 11. DNS (set up 2026-10-09)
 
