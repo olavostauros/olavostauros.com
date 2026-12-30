@@ -8,7 +8,7 @@ export const site = {
 };
 
 export const links = {
-  papiro: "https://olavostauros.github.io/papiro/",
+  papiro: "https://papiro.dev/",
   hackBrasil: "https://hackbrasil.com/projetos/papiro",
   usher: "https://eventolivre.com/usher/",
   eventoLivre: "https://eventolivre.com/",

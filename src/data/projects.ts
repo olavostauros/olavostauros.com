@@ -5,7 +5,7 @@ export const papiro = {
   name: "papiro",
   recognition: `${facts.hackBrasil.label} ${facts.hackBrasil.value}`,
   track: "Acesso à educação",
-  description: `Reuni mais de ${facts.papiroQuestions.value} questões de concursos com gabarito da banca e explicações da IA. Grátis e sem cadastro.`,
+  description: `Reuni mais de ${facts.papiroQuestions.value} questões no acervo de concursos. Treine grátis, sem cadastro, com gabaritos das bancas e exemplos feitos com IA.`,
   href: links.papiro,
 };
 
